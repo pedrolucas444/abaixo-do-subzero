@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content="Coloque seu elo no LoL, VALORANT e Gamers Club e descubra seu nível perto do Subzero." />
+    <title>Abaixo do Subzero</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d8ff37'/%3E%3Cpath d='M18 43 29 17h8l10 26h-8l-2-6H27l-2 6h-7Zm11-12h6l-3-9-3 9Z' fill='%230a0a0b'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=22" />
+    <script src="app.js?v=22" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#topo" aria-label="Abaixo do Subzero, início">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span>Abaixo do <strong>Subzero</strong></span>
+      </a>
+      <nav class="header-nav" aria-label="Seções">
+        <a class="header-text-link" href="#inimigo-oculto">Inimigo oculto</a>
+        <a class="header-link" href="#comparador">Calcular</a>
+      </nav>
+    </header>
+
+    <main id="topo">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Comparador multigame</p>
+          <h1>Você está abaixo do <span>Subzero?</span></h1>
+          <p class="hero-text">
+            Coloque seu elo no LoL, no VALORANT e na Gamers Club. A gente compara com o
+            fr0sty e te dá um nível. Qual? Só descobre quem calcular.
+          </p>
+          <a class="button" href="#comparador">Descobrir meu nível</a>
+        </div>
+
+        <aside class="reference-card" aria-labelledby="referenceTitle">
+          <div class="reference-head">
+            <div class="monogram" aria-hidden="true">F</div>
+            <div>
+              <h2 id="referenceTitle">Subzero</h2>
+              <p>fr0sty#BR4 · a régua da comparação</p>
+            </div>
+          </div>
+
+          <table class="reference-table">
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Jogo</span></th><th scope="col">Hoje</th><th scope="col">Auge</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="dot lol"></span>LoL</th><td>Diamante I <small>75 LP</small></td><td>Mestre <small>217 LP</small></td></tr>
+              <tr><th scope="row"><span class="dot val"></span>VALORANT</th><td>Diamante 3</td><td>Imortal 1</td></tr>
+              <tr><th scope="row"><span class="dot gc"></span>Gamers Club</th><td>Nível 20</td><td>Nível 20</td></tr>
+            </tbody>
+          </table>
+        </aside>
+      </section>
+
+      <section class="compare-section" id="comparador" aria-labelledby="compareTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Sua vez</p>
+          <h2 id="compareTitle">Coloque seu elo.</h2>
+          <p class="section-sub">Escolha seu elo atual em cada jogo e clique em calcular. Nada sai do seu navegador.</p>
+        </div>
+
+        <form class="panel input-panel" id="playerForm">
+          <div class="games-grid">
+            <fieldset class="game-block">
+              <legend class="game-title">
+                <span class="game-logo lol">L</span>
+                <span><strong>League of Legends</strong><small>Ranqueada Solo/Duo</small></span>
+              </legend>
+              <div class="field-row lol-row">
+                <label class="field"><span>Elo</span><select id="lolRank"></select></label>
+                <label class="field"><span>LP</span><input id="lolLp" type="number" inputmode="numeric" min="0" max="100" step="1" /></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="game-block">
+              <legend class="game-title">
+                <span class="game-logo val">V</span>
+                <span><strong>VALORANT</strong><small>Competitivo</small></span>
+              </legend>
+              <label class="field"><span>Elo</span><select id="valRank"></select></label>
+            </fieldset>
+
+            <fieldset class="game-block">
+              <legend class="game-title">
+                <span class="game-logo gc">GC</span>
+                <span><strong>Gamers Club</strong><small>Nível da conta</small></span>
+              </legend>
+              <label class="field">
+                <span>Nível</span>
+                <span class="range-wrap">
+                  <input id="gcLevel" type="range" min="1" max="20" step="1" />
+                  <output id="gcOutput" for="gcLevel">10</output>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="form-actions">
+            <button class="button calc-button" id="calcButton" type="submit">
+              <span class="calc-label">Calcular meu nível</span>
+            </button>
+            <button class="text-button" id="resetButton" type="button">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="enemy-section" id="inimigo-oculto" aria-labelledby="enemyTitle">
+        <div class="enemy-card">
+          <div class="enemy-file">
+            <div class="enemy-photo" aria-hidden="true">
+              <span>RC</span>
+              <i>Arquivo confidencial</i>
+            </div>
+            <dl class="enemy-facts">
+              <div><dt>Codinome</dt><dd>Inimigo oculto</dd></div>
+              <div><dt>Referência</dt><dd>Subzero · fr0sty#BR4</dd></div>
+              <div><dt>Missão</dt><dd>Chegar onde o Subzero já chegou</dd></div>
+              <div><dt>Status</dt><dd class="enemy-status">Em treinamento</dd></div>
+            </dl>
+          </div>
+
+          <div class="enemy-copy">
+            <p class="eyebrow">Inimigo oculto</p>
+            <h2 id="enemyTitle">Rafael Chagas</h2>
+            <p class="enemy-lead">Todo grande nome tem um inimigo oculto. O do Subzero não esconde de ninguém o tamanho da admiração.</p>
+            <p>Poucas coisas são tão bonitas quanto ver alguém escolher a referência certa. Enquanto muita gente se perde imitando o streamer da moda, o Rafael olhou para cima e encontrou o Subzero. Estudou as decisões, absorveu o jeito de jogar e aprendeu a manter a calma nas partidas difíceis, do mesmo jeito que viu o mestre fazer.</p>
+            <p>Se espelhar numa figura tão incrível exige humildade e bom gosto, e isso o Rafael tem de sobra. Ele sabe que o caminho é longo: o Subzero de hoje já é difícil de alcançar, e o do auge é outro patamar. Mesmo assim segue firme, fila após fila, como quem sabe exatamente onde quer chegar.</p>
+            <p>Inimigo? Só no nome. Na prática, é o aluno mais dedicado da escola Subzero, e a prova viva de que ter o ídolo certo já é meio caminho andado.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="method-section" aria-labelledby="methodTitle">
+        <div>
+          <p class="eyebrow">Como é calculado</p>
+          <h2 id="methodTitle">Três réguas, um nível.</h2>
+        </div>
+        <ol class="method-list">
+          <li><span>01</span><h3>Você informa</h3><p>Seu elo atual em cada jogo. Sem login e sem conta vinculada.</p></li>
+          <li><span>02</span><h3>A gente compara</h3><p>Cada jogo vira uma porcentagem do Subzero de hoje.</p></li>
+          <li><span>03</span><h3>Você descobre</h3><p>A média dos três vira um nível secreto, com escudo e certificado em PDF.</p></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="brand"><span class="brand-mark small" aria-hidden="true">AS</span><strong>Abaixo do Subzero</strong></div>
+      <p>Projeto independente, feito de brincadeira. Não é afiliado à Riot Games nem à Gamers Club.</p>
+    </footer>
+
+    <dialog class="result-dialog" id="resultDialog" aria-labelledby="tierName">
+      <div class="result-card" id="resultCard">
+        <button class="close-button" id="closeButton" type="button" aria-label="Fechar">×</button>
+        <span class="label reveal-item">Seu nível é</span>
+
+        <div class="shield-stage" aria-hidden="true">
+          <div class="shield-burst"></div>
+          <div class="shield-flip">
+            <div class="shield-face shield-mystery" id="shieldMystery"></div>
+            <div class="shield-face shield-real" id="shield"></div>
+          </div>
+        </div>
+
+        <h2 class="tier-name reveal-item" id="tierName">—</h2>
+        <p class="tier-copy reveal-item" id="tierCopy"></p>
+
+        <div class="tier-stats reveal-item">
+          <div class="overall-number"><strong id="overallPercent">0%</strong><span id="overallLabel">do Subzero de hoje</span></div>
+        </div>
+
+        <div class="charts reveal-item">
+          <figure class="chart">
+            <figcaption><b>Distância pro Subzero de hoje</b><small>Diamante I 75 LP · Diamante 3 · GC 20</small></figcaption>
+            <div class="chart-body" id="chartNow"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><b>Distância pro Subzero no auge</b><small>Mestre 217 LP · Imortal 1 · GC 20</small></figcaption>
+            <div class="chart-body" id="chartPeak"></div>
+          </figure>
+        </div>
+
+        <div class="dialog-actions reveal-item">
+          <button class="button" id="pdfButton" type="button">Exportar PDF</button>
+          <button class="ghost-button" id="againButton" type="button">Fechar</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
